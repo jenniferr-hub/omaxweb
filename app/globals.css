@@ -1,0 +1,316 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #004c75;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  @apply bg-white text-slate-700 antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #ffbd59;
+  color: #121f36;
+}
+
+.container-x {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+}
+
+.section-y {
+  @apply py-16 sm:py-24;
+}
+
+.h-display {
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+/* Playful, modern motion */
+.card-fun {
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.card-fun:hover {
+  transform: translateY(-5px) rotate(-0.5deg);
+  box-shadow: 0 16px 40px rgba(0, 76, 117, 0.13);
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--tilt, 0deg));
+  }
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(18, 31, 54, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(18, 31, 54, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(18, 31, 54, 0);
+  }
+}
+
+.animate-floaty {
+  animation: floaty 5.5s ease-in-out infinite;
+}
+.animate-floaty-delayed {
+  animation: floaty 5.5s ease-in-out 1.4s infinite;
+}
+.animate-marquee {
+  animation: marquee-x 32s linear infinite;
+}
+.animate-spin-slow {
+  animation: spin-slow 16s linear infinite;
+}
+.animate-rise {
+  animation: rise-in 0.6s ease both;
+}
+.pulse-dot {
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+/* Light hero background: warm cream into soft sky, no shapes */
+.hero-light {
+  background:
+    radial-gradient(ellipse 60% 55% at 85% 20%, rgba(216, 235, 244, 0.9), transparent 70%),
+    radial-gradient(ellipse 55% 50% at 10% 90%, rgba(255, 239, 214, 0.9), transparent 70%),
+    linear-gradient(180deg, #fffdf9 0%, #f7fbfd 100%);
+}
+
+/* Footer: warm paper with soft gold and sky washes */
+.footer-paper {
+  border-top: 6px solid #ffbd59;
+  background:
+    radial-gradient(ellipse 50% 45% at 92% 0%, rgba(255, 189, 89, 0.24), transparent 70%),
+    radial-gradient(ellipse 48% 50% at 4% 100%, rgba(216, 235, 244, 0.9), transparent 70%),
+    linear-gradient(180deg, #fffbf4 0%, #fff8ec 100%);
+}
+
+/* Service ribbon: soft fade at both edges, pauses on hover */
+.marquee-fade {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent);
+}
+.marquee-band:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Pathway card label: short colored line + small caps (color set per card) */
+.pathway-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.pathway-kicker::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 3px;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+.group:hover .pathway-kicker::before {
+  width: 44px;
+}
+
+/* Hero kicker: short gold line + small caps text (no pill) */
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #0b6a9e;
+}
+.hero-kicker::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 3px;
+  border-radius: 3px;
+  background: #ffbd59;
+  transform-origin: left;
+  animation: kicker-line 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+}
+@keyframes kicker-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-chat-in {
+  animation: chat-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transform-origin: bottom right;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes shine {
+  from {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.animate-rise {
+  animation-duration: 0.7s;
+}
+.animate-pop-in {
+  animation: pop-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.animate-kenburns {
+  animation: kenburns 14s ease-in-out infinite alternate;
+}
+.animate-wiggle {
+  animation: wiggle 3s ease-in-out infinite;
+}
+.animate-word {
+  animation: word-in 0.5s ease both;
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: shine 3.2s ease-in-out 1.5s infinite;
+}
+
+/* Scroll-reveal (classes added by ScrollReveal.tsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Gold marker underline for highlighted words on light backgrounds */
+.marker-gold {
+  background-image: linear-gradient(transparent 64%, rgba(255, 189, 89, 0.75) 64%);
+  background-repeat: no-repeat;
+  padding: 0 0.08em;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
